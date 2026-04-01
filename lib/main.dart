@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MaterialApp(home: MyApp(year: 2026, name: 'Teknik Informatika')));
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: MyApp(year: 2026, name: 'Teknik Informatika'),
+  ));
 }
 
 class MyApp extends StatelessWidget {
@@ -13,11 +16,17 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
-        backgroundColor: Colors.teal,
-        title: Text('Pertemuan 4 - $name $year '),
+        backgroundColor: Colors.indigo,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        title: Text(
+          'Pertemuan 4 - $name $year',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
-      body: Container(margin: EdgeInsets.all(10), child: NumberScreen()),
+      body: NumberScreen(),
     );
   }
 }
@@ -30,26 +39,25 @@ class NumberScreen extends StatefulWidget {
 class NumberScreenState extends State<NumberScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: ListView(
-        children: [
-          ProdukCard(
-            name: 'Gelas Putih',
-            photo: 'https://picsum.photos/id/30/367/267',
-            hargaSatuan: 15000,
-          ),
-          ProdukCard(
-            name: 'Kopi Hitam',
-            photo: 'https://picsum.photos/id/43/367/267',
-            hargaSatuan: 12000,
-          ),
-          ProdukCard(
-            name: 'Kamera Retro',
-            photo: 'https://picsum.photos/id/250/367/267',
-            hargaSatuan: 750000,
-          ),
-        ],
-      ),
+    return ListView(
+      padding: EdgeInsets.all(15),
+      children: [
+        ProdukCard(
+          name: 'Gelas Putih',
+          photo: 'https://picsum.photos/id/30/367/267',
+          hargaSatuan: 15000,
+        ),
+        ProdukCard(
+          name: 'Kopi Hitam',
+          photo: 'https://picsum.photos/id/43/367/267',
+          hargaSatuan: 12000,
+        ),
+        ProdukCard(
+          name: 'Kamera Retro',
+          photo: 'https://picsum.photos/id/250/367/267',
+          hargaSatuan: 750000,
+        ),
+      ],
     );
   }
 }
@@ -71,13 +79,26 @@ class _ProdukCardState extends State<ProdukCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
+      elevation: 3,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+      ),
       margin: EdgeInsets.only(bottom: 15),
       child: Padding(
-        padding: EdgeInsets.all(10),
+        padding: EdgeInsets.all(12),
         child: Row(
           children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.network(
+                widget.photo,
+                width: 80,
+                height: 80,
+                fit: BoxFit.cover,
+              ),
+            ),
+            SizedBox(width: 15),
             Expanded(
-              flex: 20,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -85,54 +106,52 @@ class _ProdukCardState extends State<ProdukCard> {
                     widget.name,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      fontSize: 16,
+                      fontSize: 18,
+                      color: Colors.black87,
                     ),
                   ),
-                  SizedBox(height: 8),
-                  Image.network(
-                    widget.photo,
-                    width: 100,
-                    height: 100,
-                    fit: BoxFit.cover,
-                  ),
-                  SizedBox(height: 8),
+                  SizedBox(height: 6),
                   Text(
                     'Rp. ${widget.hargaSatuan * qty}',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
+                      color: Colors.deepOrange,
                     ),
                   ),
                 ],
               ),
             ),
-            Expanded(
-              flex: 3,
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: Icon(Icons.add),
-                    onPressed: () {
-                      setState(() {
-                        qty++;
-                      });
-                    },
-                  ),
-                ],
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.indigo.shade50,
+                borderRadius: BorderRadius.circular(20),
               ),
-            ),
-            Expanded(
-              flex: 5,
               child: Row(
                 children: [
-                  Text(qty.toString()),
                   IconButton(
-                    icon: Icon(Icons.remove),
+                    icon: Icon(Icons.remove, color: Colors.indigo, size: 20),
                     onPressed: () {
                       setState(() {
                         if (qty > 0) {
                           qty--;
                         }
+                      });
+                    },
+                  ),
+                  Text(
+                    qty.toString(),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                      color: Colors.indigo,
+                    ),
+                  ),
+                  IconButton(
+                    icon: Icon(Icons.add, color: Colors.indigo, size: 20),
+                    onPressed: () {
+                      setState(() {
+                        qty++;
                       });
                     },
                   ),
